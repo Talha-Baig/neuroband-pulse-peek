@@ -191,8 +191,6 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
         </div>
       )}
 
-      {presenting && menuOpen === false && null}
-
       <div className="flex min-w-0 flex-1 flex-col">
         <Header
           presenting={presenting}
