@@ -15,6 +15,8 @@ import { SignalChart } from "@/components/neuroband/SignalChart";
 import { EEGTopography } from "@/components/neuroband/EEGTopography";
 import { AlertCard } from "@/components/neuroband/AlertCard";
 import { XaiInsights } from "@/components/neuroband/XaiInsights";
+import { HistoricalTrend } from "@/components/neuroband/HistoricalTrend";
+
 
 
 const BANDS: { name: string; range: string; value: string; color: string; pct: number }[] = [
@@ -332,10 +334,10 @@ function Overview() {
           </div>
         </div>
 
-        <div className="grid gap-5 xl:grid-cols-[1.6fr_1fr]">
-          <Card title="Emotional Distress Score – Historical Trend">
-            <ChartPlaceholder label="24-hour trend chart" className="h-48" />
-          </Card>
+        <div className="grid gap-5 xl:grid-cols-[1.9fr_1fr]">
+          <HistoricalTrend />
+
+
 
 
           <Card title="Clinician Notes / Recommendations">
