@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AlertsRouteImport } from './routes/alerts'
+import { Route as EegAnalysisRouteImport } from './routes/eeg-analysis'
+import { Route as PatientProfileRouteImport } from './routes/patient-profile'
+import { Route as RealTimeSignalsRouteImport } from './routes/real-time-signals'
+import { Route as ReportsRouteImport } from './routes/reports'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as TrendsRouteImport } from './routes/trends'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AlertsRoute = AlertsRouteImport.update({
+  id: '/alerts',
+  path: '/alerts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EegAnalysisRoute = EegAnalysisRouteImport.update({
+  id: '/eeg-analysis',
+  path: '/eeg-analysis',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PatientProfileRoute = PatientProfileRouteImport.update({
+  id: '/patient-profile',
+  path: '/patient-profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RealTimeSignalsRoute = RealTimeSignalsRouteImport.update({
+  id: '/real-time-signals',
+  path: '/real-time-signals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrendsRoute = TrendsRouteImport.update({
+  id: '/trends',
+  path: '/trends',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/alerts': typeof AlertsRoute
+  '/eeg-analysis': typeof EegAnalysisRoute
+  '/patient-profile': typeof PatientProfileRoute
+  '/real-time-signals': typeof RealTimeSignalsRoute
+  '/reports': typeof ReportsRoute
+  '/settings': typeof SettingsRoute
+  '/trends': typeof TrendsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/alerts': typeof AlertsRoute
+  '/eeg-analysis': typeof EegAnalysisRoute
+  '/patient-profile': typeof PatientProfileRoute
+  '/real-time-signals': typeof RealTimeSignalsRoute
+  '/reports': typeof ReportsRoute
+  '/settings': typeof SettingsRoute
+  '/trends': typeof TrendsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/alerts': typeof AlertsRoute
+  '/eeg-analysis': typeof EegAnalysisRoute
+  '/patient-profile': typeof PatientProfileRoute
+  '/real-time-signals': typeof RealTimeSignalsRoute
+  '/reports': typeof ReportsRoute
+  '/settings': typeof SettingsRoute
+  '/trends': typeof TrendsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/alerts'
+    | '/eeg-analysis'
+    | '/patient-profile'
+    | '/real-time-signals'
+    | '/reports'
+    | '/settings'
+    | '/trends'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/alerts'
+    | '/eeg-analysis'
+    | '/patient-profile'
+    | '/real-time-signals'
+    | '/reports'
+    | '/settings'
+    | '/trends'
+  id:
+    | '__root__'
+    | '/'
+    | '/alerts'
+    | '/eeg-analysis'
+    | '/patient-profile'
+    | '/real-time-signals'
+    | '/reports'
+    | '/settings'
+    | '/trends'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AlertsRoute: typeof AlertsRoute
+  EegAnalysisRoute: typeof EegAnalysisRoute
+  PatientProfileRoute: typeof PatientProfileRoute
+  RealTimeSignalsRoute: typeof RealTimeSignalsRoute
+  ReportsRoute: typeof ReportsRoute
+  SettingsRoute: typeof SettingsRoute
+  TrendsRoute: typeof TrendsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/alerts': {
+      id: '/alerts'
+      path: '/alerts'
+      fullPath: '/alerts'
+      preLoaderRoute: typeof AlertsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/eeg-analysis': {
+      id: '/eeg-analysis'
+      path: '/eeg-analysis'
+      fullPath: '/eeg-analysis'
+      preLoaderRoute: typeof EegAnalysisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/patient-profile': {
+      id: '/patient-profile'
+      path: '/patient-profile'
+      fullPath: '/patient-profile'
+      preLoaderRoute: typeof PatientProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/real-time-signals': {
+      id: '/real-time-signals'
+      path: '/real-time-signals'
+      fullPath: '/real-time-signals'
+      preLoaderRoute: typeof RealTimeSignalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trends': {
+      id: '/trends'
+      path: '/trends'
+      fullPath: '/trends'
+      preLoaderRoute: typeof TrendsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AlertsRoute: AlertsRoute,
+  EegAnalysisRoute: EegAnalysisRoute,
+  PatientProfileRoute: PatientProfileRoute,
+  RealTimeSignalsRoute: RealTimeSignalsRoute,
+  ReportsRoute: ReportsRoute,
+  SettingsRoute: SettingsRoute,
+  TrendsRoute: TrendsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
