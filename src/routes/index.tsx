@@ -15,6 +15,8 @@ import { SignalChart } from "@/components/neuroband/SignalChart";
 import { EEGTopography } from "@/components/neuroband/EEGTopography";
 import { AlertCard } from "@/components/neuroband/AlertCard";
 import { XaiInsights } from "@/components/neuroband/XaiInsights";
+import { HistoricalTrend } from "@/components/neuroband/HistoricalTrend";
+
 
 
 const BANDS: { name: string; range: string; value: string; color: string; pct: number }[] = [
