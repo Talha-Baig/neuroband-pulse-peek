@@ -332,10 +332,10 @@ function Overview() {
           </div>
         </div>
 
-        <div className="grid gap-5 xl:grid-cols-[1.6fr_1fr]">
-          <Card title="Emotional Distress Score – Historical Trend">
-            <ChartPlaceholder label="24-hour trend chart" className="h-48" />
-          </Card>
+        <div className="grid gap-5 xl:grid-cols-[1.9fr_1fr]">
+          <HistoricalTrend />
+
+
 
 
           <Card title="Clinician Notes / Recommendations">
