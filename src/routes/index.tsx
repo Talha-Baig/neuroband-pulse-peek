@@ -16,6 +16,7 @@ import { EEGTopography } from "@/components/neuroband/EEGTopography";
 import { AlertCard } from "@/components/neuroband/AlertCard";
 import { XaiInsights } from "@/components/neuroband/XaiInsights";
 import { HistoricalTrend } from "@/components/neuroband/HistoricalTrend";
+import { ClinicianNotes } from "@/components/neuroband/ClinicianNotes";
 
 
 
