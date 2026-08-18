@@ -16,14 +16,18 @@ const W = 600;
 const H = 90;
 const PAD = 6;
 
-function smoothPath(points: { x: number; y: number }[], tension = 0.35) {
+type Pt = { x: number; y: number };
+
+function smoothPath(points: Pt[], tension = 0.35) {
   if (points.length < 2) return "";
-  let d = `M ${points[0].x.toFixed(2)} ${points[0].y.toFixed(2)}`;
+  const at = (i: number): Pt =>
+    points[Math.min(Math.max(i, 0), points.length - 1)] as Pt;
+  let d = `M ${at(0).x.toFixed(2)} ${at(0).y.toFixed(2)}`;
   for (let i = 0; i < points.length - 1; i++) {
-    const p0 = points[i - 1] ?? points[i];
-    const p1 = points[i];
-    const p2 = points[i + 1];
-    const p3 = points[i + 2] ?? p2;
+    const p0 = at(i - 1);
+    const p1 = at(i);
+    const p2 = at(i + 1);
+    const p3 = at(i + 2);
     const c1x = p1.x + ((p2.x - p0.x) / 6) * tension * 2;
     const c1y = p1.y + ((p2.y - p0.y) / 6) * tension * 2;
     const c2x = p2.x - ((p3.x - p1.x) / 6) * tension * 2;
@@ -58,7 +62,7 @@ export function SignalChart({
   const d = jagged
     ? `M ${pts.map((p) => `${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join(" L ")}`
     : smoothPath(pts);
-  const last = pts[pts.length - 1];
+  const last = pts[pts.length - 1] ?? { x: 0, y: 0 };
 
   return (
     <div className="border-t border-border pt-4 first:border-t-0 first:pt-0">
