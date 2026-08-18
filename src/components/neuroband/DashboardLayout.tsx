@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import {
   Activity,
   BarChart3,
@@ -8,9 +8,13 @@ import {
   FileText,
   LayoutGrid,
   LineChart,
+  Maximize2,
+  Menu,
+  Minimize2,
   Settings,
   User,
   Waves,
+  X,
 } from "lucide-react";
 
 const NAV = [
