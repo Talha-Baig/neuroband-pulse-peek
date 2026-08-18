@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Card, ChartPlaceholder, DashboardLayout } from "@/components/neuroband/DashboardLayout";
 import { DistressGauge, Sparkline } from "@/components/neuroband/charts";
+import { SignalChart } from "@/components/neuroband/SignalChart";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -76,6 +77,41 @@ const VITALS = [
     soft: "bg-eeg-soft",
     stroke: "--eeg",
     data: [31, 38, 35, 44, 40, 48, 43, 51, 45, 49, 42, 42.7],
+  },
+];
+
+const SIGNALS = [
+  {
+    label: "HRV",
+    unit: "(ms)",
+    value: "28 ms",
+    color: "--success",
+    data: [42, 45, 39, 44, 37, 41, 35, 38, 32, 36, 30, 34, 29, 31, 28],
+  },
+  {
+    label: "EDA",
+    unit: "(μS)",
+    value: "9.42 μS",
+    color: "--eda",
+    data: [5.2, 5.8, 6.1, 6.7, 7.4, 6.8, 7.9, 8.5, 7.7, 8.9, 9.2, 8.6, 9.4, 9.7, 9.42],
+  },
+  {
+    label: "Skin Temperature",
+    unit: "(°C)",
+    value: "33.1 °C",
+    color: "--temp",
+    data: [33.4, 33.5, 33.4, 33.3, 33.4, 33.2, 33.3, 33.2, 33.1, 33.2, 33.1, 33.0, 33.1, 33.1, 33.1],
+  },
+  {
+    label: "EEG",
+    unit: "(μV)",
+    value: "42.7 μV",
+    color: "--eeg",
+    jagged: true,
+    data: [
+      12, -8, 22, -15, 31, -20, 14, 8, -27, 35, -12, 19, -34, 27, -5, 41, -18, 24, -31, 16, 8, -22,
+      37, -14, 29, -9, 33, -24, 18, -11, 26, -19, 42.7,
+    ],
   },
 ];
 
