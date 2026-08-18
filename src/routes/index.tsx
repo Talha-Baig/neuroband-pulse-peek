@@ -1,6 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Activity, Brain, HeartPulse, Thermometer, TriangleAlert, Waves } from "lucide-react";
+import {
+  Brain,
+  Droplet,
+  HeartPulse,
+  Info,
+  Thermometer,
+  TriangleAlert,
+  User,
+  Waves,
+} from "lucide-react";
 import { Card, ChartPlaceholder, DashboardLayout } from "@/components/neuroband/DashboardLayout";
+import { DistressGauge, Sparkline } from "@/components/neuroband/charts";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -23,10 +33,50 @@ export const Route = createFileRoute("/")({
 });
 
 const VITALS = [
-  { label: "HRV", value: "28", unit: "ms", icon: HeartPulse, color: "text-success", soft: "bg-success-soft" },
-  { label: "EDA", value: "9.42", unit: "μS", icon: Activity, color: "text-eda", soft: "bg-eda-soft" },
-  { label: "Skin Temp.", value: "33.1", unit: "°C", icon: Thermometer, color: "text-temp", soft: "bg-temp-soft" },
-  { label: "EEG", value: "42.7", unit: "μV", icon: Brain, color: "text-eeg", soft: "bg-eeg-soft" },
+  {
+    label: "HRV",
+    unit: "(ms)",
+    value: "28",
+    delta: "↓ 18%",
+    icon: HeartPulse,
+    color: "text-success",
+    soft: "bg-success-soft",
+    stroke: "--success",
+    data: [45, 42, 48, 40, 43, 37, 41, 35, 39, 31, 34, 28],
+  },
+  {
+    label: "EDA",
+    unit: "(μS)",
+    value: "9.42",
+    delta: "↑ 34%",
+    icon: Droplet,
+    color: "text-eda",
+    soft: "bg-eda-soft",
+    stroke: "--eda",
+    data: [5.2, 5.8, 6.1, 6.8, 7.2, 6.7, 8.1, 7.8, 8.9, 9.1, 9.6, 9.42],
+  },
+  {
+    label: "Skin Temp.",
+    unit: "(°C)",
+    value: "33.1",
+    delta: "↓ 0.8°C",
+    icon: Thermometer,
+    color: "text-temp",
+    soft: "bg-temp-soft",
+    stroke: "--temp",
+    data: [33.5, 33.4, 33.6, 33.3, 33.4, 33.2, 33.3, 33.1, 33.2, 33.1, 33.0, 33.1],
+  },
+  {
+    label: "EEG",
+    unit: "(μV)",
+    value: "42.7",
+    delta: "↑ 27%",
+    icon: Brain,
+    color: "text-eeg",
+    soft: "bg-eeg-soft",
+    stroke: "--eeg",
+    data: [31, 38, 35, 44, 40, 48, 43, 51, 45, 49, 42, 42.7],
+  },
 ];
 
 const SUMMARY = [
@@ -46,9 +96,19 @@ function Overview() {
   return (
     <DashboardLayout>
       <div className="grid gap-5">
-        <div className="grid gap-5 xl:grid-cols-[1.1fr_1fr_1.4fr]">
+        <div className="grid gap-5 xl:grid-cols-[0.9fr_1fr_1.5fr]">
           <Card title="Patient Summary">
-            <dl className="grid gap-2.5">
+            <div className="flex items-center gap-3 rounded-xl bg-muted/60 p-3">
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground">
+                <User className="size-5" />
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-semibold text-navy">Patient NB-24578</p>
+                <p className="truncate text-xs text-muted-foreground">Non-verbal · Monitored</p>
+              </div>
+            </div>
+
+            <dl className="mt-4 grid gap-2.5">
               {SUMMARY.map(([k, v]) => (
                 <div key={k} className="flex items-center justify-between gap-3 text-sm">
                   <dt className="text-muted-foreground">{k}</dt>
@@ -56,57 +116,87 @@ function Overview() {
                 </div>
               ))}
             </dl>
-            <div className="mt-4 grid gap-2 border-t border-border pt-4 text-sm">
-              {[
-                ["Monitoring Status", "Active"],
-                ["Baseline Calibration", "Completed"],
-              ].map(([k, v]) => (
-                <div key={k} className="flex items-center justify-between gap-3">
-                  <span className="text-muted-foreground">{k}</span>
+
+            <div className="mt-4 grid gap-3 border-t border-border pt-4 text-sm">
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-muted-foreground">Monitoring Status</span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-success-soft px-2.5 py-1 text-xs font-medium text-success">
+                  <span className="size-1.5 rounded-full bg-success" />
+                  Active
+                </span>
+              </div>
+              <div className="flex items-start justify-between gap-3">
+                <span className="text-muted-foreground">Baseline Calibration</span>
+                <span className="text-right">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-success-soft px-2.5 py-1 text-xs font-medium text-success">
                     <span className="size-1.5 rounded-full bg-success" />
-                    {v}
+                    Completed
                   </span>
-                </div>
-              ))}
-            </div>
-          </Card>
-
-          <Card title="Emotional Distress Score">
-            <div className="grid place-items-center gap-1 rounded-xl bg-danger-soft px-4 py-6 text-center">
-              <p className="text-4xl font-bold tracking-tight text-danger">
-                78 <span className="text-lg font-medium text-danger/70">/ 100</span>
-              </p>
-              <p className="text-sm font-semibold text-danger">High Distress</p>
-              <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-card">
-                <div className="h-full w-[78%] rounded-full bg-danger" />
+                  <span className="mt-1 block text-xs text-muted-foreground">
+                    May 20, 09:45 AM
+                  </span>
+                </span>
               </div>
             </div>
-            <p className="mt-4 text-xs uppercase tracking-wide text-muted-foreground">
-              AI Assessment
-            </p>
-            <p className="mt-1 text-sm text-foreground">
-              Multimodal model indicates sustained elevated distress over the last 15 minutes.
-            </p>
           </Card>
 
-          <div className="grid grid-cols-2 gap-5">
-            {VITALS.map(({ label, value, unit, icon: Icon, color, soft }) => (
-              <Card key={label} className="flex flex-col">
+          <Card
+            title="Emotional Distress Score"
+            action={
+              <span
+                className="group relative grid size-6 shrink-0 place-items-center rounded-full text-muted-foreground"
+                tabIndex={0}
+                aria-label="AI-based emotional distress estimate from multimodal physiological and EEG signals."
+              >
+                <Info className="size-4" />
+                <span className="pointer-events-none absolute right-0 top-7 z-10 w-56 rounded-lg bg-navy px-3 py-2 text-left text-xs leading-relaxed text-primary-foreground opacity-0 shadow-card transition-opacity group-hover:opacity-100 group-focus:opacity-100">
+                  AI-based emotional distress estimate from multimodal physiological and EEG
+                  signals.
+                </span>
+              </span>
+            }
+          >
+            <div className="grid place-items-center text-center">
+              <DistressGauge value={78} />
+              <p className="-mt-4 text-4xl font-bold tracking-tight text-navy">78</p>
+              <p className="text-sm text-muted-foreground">/100</p>
+              <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-danger px-4 py-1.5 text-sm font-semibold text-destructive-foreground">
+                High Distress
+              </p>
+              <p className="mt-3 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                AI Assessment
+              </p>
+            </div>
+          </Card>
+
+          <div className="grid gap-5 sm:grid-cols-2">
+            {VITALS.map(({ label, unit, value, delta, icon: Icon, color, soft, stroke, data }) => (
+              <Card key={label} className="flex h-full flex-col">
                 <div className="flex items-center gap-2">
-                  <span className={`grid size-8 shrink-0 place-items-center rounded-lg ${soft} ${color}`}>
+                  <span
+                    className={`grid size-8 shrink-0 place-items-center rounded-lg ${soft} ${color}`}
+                  >
                     <Icon className="size-4" />
                   </span>
-                  <span className="truncate text-sm font-medium text-muted-foreground">{label}</span>
+                  <span className="truncate text-sm font-semibold text-navy">{label}</span>
+                  <span className="text-xs text-muted-foreground">{unit}</span>
                 </div>
-                <p className="mt-3 text-2xl font-semibold tracking-tight text-navy">
-                  {value} <span className="text-sm font-medium text-muted-foreground">{unit}</span>
+                <p className="mt-3 text-[28px] font-bold leading-none tracking-tight text-navy">
+                  {value}
                 </p>
-                <div className="mt-3 h-10 rounded-lg border border-dashed border-border bg-muted/50" />
+                <p className="mt-2 text-xs">
+                  <span className={`font-semibold ${color}`}>{delta}</span>{" "}
+                  <span className="text-muted-foreground">from baseline</span>
+                </p>
+                <div className="mt-auto pt-4">
+                  <Sparkline data={data} color={stroke} />
+                  <p className="mt-1 text-[11px] text-muted-foreground">Trend (5 min)</p>
+                </div>
               </Card>
             ))}
           </div>
         </div>
+
 
         <div className="grid gap-5 xl:grid-cols-[1.6fr_1.2fr_1fr]">
           <Card
