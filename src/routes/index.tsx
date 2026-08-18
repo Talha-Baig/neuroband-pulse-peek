@@ -16,6 +16,7 @@ import { EEGTopography } from "@/components/neuroband/EEGTopography";
 import { AlertCard } from "@/components/neuroband/AlertCard";
 import { XaiInsights } from "@/components/neuroband/XaiInsights";
 import { HistoricalTrend } from "@/components/neuroband/HistoricalTrend";
+import { ClinicianNotes } from "@/components/neuroband/ClinicianNotes";
 
 
 
@@ -136,12 +137,6 @@ const SUMMARY = [
   ["Ward / Unit", "Neuro ICU - 3B"],
 ];
 
-const NOTES = [
-  "Review patient comfort and positioning.",
-  "Assess environmental factors.",
-  "Consider pain management / relaxation intervention.",
-  "Continue monitoring and reassess.",
-];
 
 function Overview() {
   return (
@@ -340,16 +335,7 @@ function Overview() {
 
 
 
-          <Card title="Clinician Notes / Recommendations">
-            <ul className="grid gap-2.5">
-              {NOTES.map((n) => (
-                <li key={n} className="flex gap-2.5 text-sm text-foreground">
-                  <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" />
-                  {n}
-                </li>
-              ))}
-            </ul>
-          </Card>
+          <ClinicianNotes />
         </div>
       </div>
     </DashboardLayout>
