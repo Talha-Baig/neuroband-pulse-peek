@@ -200,11 +200,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
         <main className="mx-auto w-full max-w-[1600px] flex-1 px-5 py-6 sm:px-7 sm:py-8">
           {children}
         </main>
-        <footer className="border-t border-border px-5 py-4 text-[11px] leading-relaxed text-muted-foreground sm:px-7">
-          <span className="font-semibold">Research Prototype</span> — Neuroband is a proposed
-          AI-based clinical decision-support system. This demonstration uses simulated data and does
-          not represent a connected medical device or medical diagnosis.
-        </footer>
+        <footer className="border-t border-border px-5 py-3 sm:px-7" />
       </div>
     </div>
   );
