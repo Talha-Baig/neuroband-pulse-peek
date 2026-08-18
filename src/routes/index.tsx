@@ -13,6 +13,9 @@ import { Card, ChartPlaceholder, DashboardLayout } from "@/components/neuroband/
 import { DistressGauge, Sparkline } from "@/components/neuroband/charts";
 import { SignalChart } from "@/components/neuroband/SignalChart";
 import { EEGTopography } from "@/components/neuroband/EEGTopography";
+import { AlertCard } from "@/components/neuroband/AlertCard";
+import { XaiInsights } from "@/components/neuroband/XaiInsights";
+
 
 const BANDS: { name: string; range: string; value: string; color: string; pct: number }[] = [
   { name: "Delta", range: "(1–4 Hz)", value: "18.2", color: "#2563eb", pct: 43 },
