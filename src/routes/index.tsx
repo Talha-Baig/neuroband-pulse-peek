@@ -12,6 +12,16 @@ import {
 import { Card, ChartPlaceholder, DashboardLayout } from "@/components/neuroband/DashboardLayout";
 import { DistressGauge, Sparkline } from "@/components/neuroband/charts";
 import { SignalChart } from "@/components/neuroband/SignalChart";
+import { EEGTopography } from "@/components/neuroband/EEGTopography";
+
+const BANDS: { name: string; range: string; value: string; color: string; pct: number }[] = [
+  { name: "Delta", range: "(1–4 Hz)", value: "18.2", color: "#2563eb", pct: 43 },
+  { name: "Theta", range: "(4–7 Hz)", value: "42.8", color: "#dc2626", pct: 100 },
+  { name: "Alpha", range: "(8–12 Hz)", value: "17.7", color: "#16a34a", pct: 41 },
+  { name: "Beta", range: "(13–30 Hz)", value: "10.3", color: "#f97316", pct: 24 },
+  { name: "Gamma", range: "(30–45 Hz)", value: "6.1", color: "#a855f7", pct: 14 },
+];
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -246,16 +256,73 @@ function Overview() {
         </Card>
 
         <div className="grid gap-5 xl:grid-cols-[1.2fr_1fr]">
-          <Card title="EEG Brain Activity">
-            <div className="flex items-center gap-3 rounded-xl bg-eeg-soft px-4 py-3">
-              <Waves className="size-5 shrink-0 text-eeg" />
-              <div className="min-w-0">
-                <p className="text-xs text-muted-foreground">Theta/Alpha Power Ratio</p>
-                <p className="text-lg font-semibold text-eeg">2.41 — Elevated</p>
+          <Card
+            title="EEG Brain Activity"
+            action={
+              <span
+                className="group relative grid size-6 shrink-0 place-items-center rounded-full text-muted-foreground"
+                tabIndex={0}
+                aria-label="Simulated frontal EEG visualization for prototype demonstration only."
+              >
+                <Info className="size-4" />
+                <span className="pointer-events-none absolute right-0 top-7 z-10 w-56 rounded-lg bg-navy px-3 py-2 text-left text-xs leading-relaxed text-primary-foreground opacity-0 shadow-card transition-opacity group-hover:opacity-100 group-focus:opacity-100">
+                  Simulated frontal EEG visualization for prototype demonstration only.
+                </span>
+              </span>
+            }
+            subtitle="(Frontal)"
+          >
+            <div className="grid gap-5 md:grid-cols-[1.15fr_1fr]">
+              <div>
+                <div className="rounded-xl bg-eeg-soft px-4 py-3">
+                  <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                    Theta/Alpha Power Ratio
+                    <span
+                      className="group relative grid size-4 place-items-center text-muted-foreground"
+                      tabIndex={0}
+                      aria-label="Prototype visualization of the theta-to-alpha power relationship."
+                    >
+                      <Info className="size-3.5" />
+                      <span className="pointer-events-none absolute left-0 top-5 z-10 w-52 rounded-lg bg-navy px-3 py-2 text-left text-xs leading-relaxed text-primary-foreground opacity-0 shadow-card transition-opacity group-hover:opacity-100 group-focus:opacity-100">
+                        Prototype visualization of the theta-to-alpha power relationship.
+                      </span>
+                    </span>
+                  </p>
+                  <p className="mt-1 flex items-baseline gap-2">
+                    <span className="text-3xl font-bold tracking-tight text-navy">2.41</span>
+                    <span className="text-sm font-semibold text-danger">↑ Elevated</span>
+                  </p>
+                </div>
+
+                <EEGTopography className="mt-4" />
+              </div>
+
+              <div>
+                <h3 className="text-sm font-semibold text-navy">Band Power (μV²/Hz)</h3>
+                <ul className="mt-3 grid gap-2.5">
+                  {BANDS.map(({ name, range, value, color, pct }) => (
+                    <li key={name} className="grid gap-1">
+                      <div className="flex items-center gap-2 text-sm">
+                        <span className="size-2.5 shrink-0 rounded-full" style={{ background: color }} />
+                        <span className="font-medium text-navy">{name}</span>
+                        <span className="text-xs text-muted-foreground">{range}</span>
+                        <span className="ml-auto font-semibold tabular-nums text-navy">{value}</span>
+                      </div>
+                      <span className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
+                        <span
+                          className="block h-full rounded-full"
+                          style={{ width: `${pct}%`, background: color }}
+                        />
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
-            <ChartPlaceholder label="EEG Topographic Visualization" className="mt-4 h-36" />
+
+            <p className="mt-5 text-[11px] text-muted-foreground">Simulated EEG visualization</p>
           </Card>
+
 
 
           <Card className="border-danger/30 bg-danger-soft">
