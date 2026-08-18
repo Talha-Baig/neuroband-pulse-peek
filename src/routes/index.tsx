@@ -13,6 +13,9 @@ import { Card, ChartPlaceholder, DashboardLayout } from "@/components/neuroband/
 import { DistressGauge, Sparkline } from "@/components/neuroband/charts";
 import { SignalChart } from "@/components/neuroband/SignalChart";
 import { EEGTopography } from "@/components/neuroband/EEGTopography";
+import { AlertCard } from "@/components/neuroband/AlertCard";
+import { XaiInsights } from "@/components/neuroband/XaiInsights";
+
 
 const BANDS: { name: string; range: string; value: string; color: string; pct: number }[] = [
   { name: "Delta", range: "(1–4 Hz)", value: "18.2", color: "#2563eb", pct: 43 },
@@ -323,29 +326,17 @@ function Overview() {
             <p className="mt-5 text-[11px] text-muted-foreground">Simulated EEG visualization</p>
           </Card>
 
-
-
-          <Card className="border-danger/30 bg-danger-soft">
-            <div className="flex items-center gap-2 text-danger">
-              <TriangleAlert className="size-4 shrink-0" />
-              <h2 className="text-sm font-semibold">Alert</h2>
-            </div>
-            <p className="mt-3 text-sm font-medium text-navy">
-              Elevated emotional distress detected.
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">Notify caregiver/clinician.</p>
-            <p className="mt-4 text-xs text-muted-foreground">10:24 AM | May 20, 2025</p>
-          </Card>
+          <div className="grid gap-5 content-start">
+            <AlertCard />
+            <XaiInsights />
+          </div>
         </div>
 
-        <div className="grid gap-5 xl:grid-cols-[1.6fr_1.2fr_1fr]">
+        <div className="grid gap-5 xl:grid-cols-[1.6fr_1fr]">
           <Card title="Emotional Distress Score – Historical Trend">
             <ChartPlaceholder label="24-hour trend chart" className="h-48" />
           </Card>
 
-          <Card title="XAI Insights (SHAP Summary)" subtitle="Feature contribution to distress score">
-            <ChartPlaceholder label="SHAP feature contributions" className="h-40" />
-          </Card>
 
           <Card title="Clinician Notes / Recommendations">
             <ul className="grid gap-2.5">
