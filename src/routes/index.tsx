@@ -137,12 +137,6 @@ const SUMMARY = [
   ["Ward / Unit", "Neuro ICU - 3B"],
 ];
 
-const NOTES = [
-  "Review patient comfort and positioning.",
-  "Assess environmental factors.",
-  "Consider pain management / relaxation intervention.",
-  "Continue monitoring and reassess.",
-];
 
 function Overview() {
   return (
