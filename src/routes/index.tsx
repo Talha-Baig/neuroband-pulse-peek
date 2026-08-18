@@ -12,6 +12,16 @@ import {
 import { Card, ChartPlaceholder, DashboardLayout } from "@/components/neuroband/DashboardLayout";
 import { DistressGauge, Sparkline } from "@/components/neuroband/charts";
 import { SignalChart } from "@/components/neuroband/SignalChart";
+import { EEGTopography } from "@/components/neuroband/EEGTopography";
+
+const BANDS: { name: string; range: string; value: string; color: string; pct: number }[] = [
+  { name: "Delta", range: "(1–4 Hz)", value: "18.2", color: "#2563eb", pct: 43 },
+  { name: "Theta", range: "(4–7 Hz)", value: "42.8", color: "#dc2626", pct: 100 },
+  { name: "Alpha", range: "(8–12 Hz)", value: "17.7", color: "#16a34a", pct: 41 },
+  { name: "Beta", range: "(13–30 Hz)", value: "10.3", color: "#f97316", pct: 24 },
+  { name: "Gamma", range: "(30–45 Hz)", value: "6.1", color: "#a855f7", pct: 14 },
+];
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
