@@ -198,14 +198,18 @@ function Overview() {
         </div>
 
 
-        <div className="grid gap-5 xl:grid-cols-[1.6fr_1.2fr_1fr]">
-          <Card
-            title="Real-Time Physiological Signals"
-            subtitle="HRV • EDA • Skin Temperature • EEG"
-          >
-            <ChartPlaceholder label="Live signal streams" className="h-56" />
-          </Card>
+        <Card
+          title="Real-Time Physiological Signals"
+          subtitle="HRV • EDA • Skin Temperature • EEG — simulated traces, 10:14 → 10:24"
+        >
+          <div className="grid gap-5">
+            {SIGNALS.map((s) => (
+              <SignalChart key={s.label} {...s} />
+            ))}
+          </div>
+        </Card>
 
+        <div className="grid gap-5 xl:grid-cols-[1.2fr_1fr]">
           <Card title="EEG Brain Activity">
             <div className="flex items-center gap-3 rounded-xl bg-eeg-soft px-4 py-3">
               <Waves className="size-5 shrink-0 text-eeg" />
@@ -216,6 +220,7 @@ function Overview() {
             </div>
             <ChartPlaceholder label="EEG Topographic Visualization" className="mt-4 h-36" />
           </Card>
+
 
           <Card className="border-danger/30 bg-danger-soft">
             <div className="flex items-center gap-2 text-danger">
