@@ -284,7 +284,7 @@ function Overview() {
                       aria-label="Prototype visualization of the theta-to-alpha power relationship."
                     >
                       <Info className="size-3.5" />
-                      <span className="pointer-events-none absolute left-0 top-5 z-10 w-52 rounded-lg bg-navy px-3 py-2 text-left text-xs leading-relaxed text-primary-foreground opacity-0 shadow-card transition-opacity group-hover:opacity-100 group-focus:opacity-100">
+                      <span className="pointer-events-none absolute right-0 top-5 z-10 w-52 max-w-[70vw] rounded-lg bg-navy px-3 py-2 text-left text-xs leading-relaxed text-primary-foreground opacity-0 shadow-card transition-opacity group-hover:opacity-100 group-focus:opacity-100">
                         Prototype visualization of the theta-to-alpha power relationship.
                       </span>
                     </span>
