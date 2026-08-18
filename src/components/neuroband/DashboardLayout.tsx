@@ -162,9 +162,9 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-background">
+    <div className="min-h-screen bg-background">
       {!presenting && (
-        <aside className="hidden w-[240px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar lg:flex">
+        <aside className="fixed left-0 top-0 z-40 hidden h-screen w-[240px] flex-col overflow-y-auto border-r border-sidebar-border bg-sidebar lg:flex">
           <SidebarContent />
         </aside>
       )}
@@ -177,7 +177,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
             onClick={() => setMenuOpen(false)}
             className="absolute inset-0 bg-navy/40"
           />
-          <aside className="absolute inset-y-0 left-0 flex w-[260px] flex-col border-r border-sidebar-border bg-sidebar shadow-card">
+          <aside className="absolute inset-y-0 left-0 flex w-[260px] flex-col overflow-y-auto border-r border-sidebar-border bg-sidebar shadow-card">
             <button
               type="button"
               onClick={() => setMenuOpen(false)}
@@ -191,7 +191,12 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
         </div>
       )}
 
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div
+        className={
+          "flex min-h-screen flex-col transition-all " +
+          (presenting ? "" : "lg:pl-[240px]")
+        }
+      >
         <Header
           presenting={presenting}
           onTogglePresenting={() => setPresenting((v) => !v)}
