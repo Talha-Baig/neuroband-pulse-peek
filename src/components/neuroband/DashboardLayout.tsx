@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import {
   Activity,
   BarChart3,
@@ -8,9 +8,13 @@ import {
   FileText,
   LayoutGrid,
   LineChart,
+  Maximize2,
+  Menu,
+  Minimize2,
   Settings,
   User,
   Waves,
+  X,
 } from "lucide-react";
 
 const NAV = [
@@ -24,11 +28,11 @@ const NAV = [
   { to: "/settings", label: "Settings", icon: Settings },
 ] as const;
 
-function Sidebar() {
+function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   return (
-    <aside className="hidden w-[240px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar lg:flex">
+    <>
       <div className="flex items-center gap-2.5 px-5 py-5">
         <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground">
           <BrainCircuit className="size-5" />
@@ -38,7 +42,7 @@ function Sidebar() {
             Neuroband
           </span>
           <span className="block truncate text-[11px] text-muted-foreground">
-            Clinical prototype
+            Research prototype
           </span>
         </span>
       </div>
@@ -50,6 +54,7 @@ function Sidebar() {
             <Link
               key={to}
               to={to}
+              onClick={onNavigate}
               className={
                 "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors " +
                 (active
@@ -77,23 +82,45 @@ function Sidebar() {
           <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-border">
             <div className="h-full w-[85%] rounded-full bg-success" />
           </div>
-          <span className="text-[11px] text-muted-foreground">85%</span>
+          <span className="text-[11px] tabular-nums text-muted-foreground">85%</span>
         </div>
+        <p className="mt-2 text-[10px] text-muted-foreground">Simulated device state</p>
       </div>
-    </aside>
+    </>
   );
 }
 
-function Header() {
+function Header({
+  presenting,
+  onTogglePresenting,
+  onOpenMenu,
+}: {
+  presenting: boolean;
+  onTogglePresenting: () => void;
+  onOpenMenu: () => void;
+}) {
   return (
-    <header className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b border-border bg-card px-5 py-4 sm:flex sm:justify-between sm:px-7">
-      <div className="min-w-0">
-        <h1 className="truncate text-xl font-semibold tracking-tight text-navy sm:text-[22px]">
-          Neuroband Dashboard
-        </h1>
-        <p className="truncate text-xs text-muted-foreground sm:text-sm">
-          AI-Based Emotional Pain Monitoring for Non-Verbal Patients
-        </p>
+    <header className="sticky top-0 z-30 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b border-border bg-card px-5 py-4 sm:px-7">
+      <div className="flex min-w-0 items-center gap-3">
+        <button
+          type="button"
+          onClick={onOpenMenu}
+          aria-label="Open navigation"
+          className={
+            "grid size-9 shrink-0 place-items-center rounded-lg border border-border text-navy transition-colors hover:bg-muted " +
+            (presenting ? "" : "lg:hidden")
+          }
+        >
+          <Menu className="size-4" />
+        </button>
+        <div className="min-w-0">
+          <h1 className="truncate text-xl font-semibold tracking-tight text-navy sm:text-[22px]">
+            Neuroband Dashboard
+          </h1>
+          <p className="truncate text-xs text-muted-foreground sm:text-sm">
+            AI-Based Emotional Pain Monitoring for Non-Verbal Patients
+          </p>
+        </div>
       </div>
 
       <div className="flex items-center gap-3 sm:gap-5">
@@ -102,15 +129,20 @@ function Header() {
           Live Monitoring
         </span>
         <div className="hidden text-right sm:block">
-          <p className="text-sm font-semibold text-navy">10:24:36 AM</p>
+          <p className="text-sm font-semibold tabular-nums text-navy">10:24:36 AM</p>
           <p className="text-xs text-muted-foreground">May 20, 2025</p>
         </div>
-        <span className="relative grid size-9 shrink-0 place-items-center rounded-lg border border-border text-muted-foreground">
-          <Bell className="size-4" />
-          <span className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-danger text-[10px] font-semibold text-destructive-foreground">
-            3
+        <button
+          type="button"
+          onClick={onTogglePresenting}
+          aria-pressed={presenting}
+          className="inline-flex items-center gap-2 rounded-lg border border-border bg-muted/60 px-3 py-2 text-xs font-medium text-navy transition-colors hover:bg-muted"
+        >
+          {presenting ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}
+          <span className="hidden lg:inline">
+            {presenting ? "Exit Presentation" : "Presentation Mode"}
           </span>
-        </span>
+        </button>
         <div className="flex items-center gap-2.5">
           <span className="grid size-9 shrink-0 place-items-center rounded-full bg-accent text-sm font-semibold text-accent-foreground">
             SL
@@ -126,12 +158,48 @@ function Header() {
 }
 
 export function DashboardLayout({ children }: { children: ReactNode }) {
+  const [presenting, setPresenting] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <div className="flex min-h-screen bg-background">
-      <Sidebar />
+      {!presenting && (
+        <aside className="hidden w-[240px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar lg:flex">
+          <SidebarContent />
+        </aside>
+      )}
+
+      {menuOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <button
+            type="button"
+            aria-label="Close navigation"
+            onClick={() => setMenuOpen(false)}
+            className="absolute inset-0 bg-navy/40"
+          />
+          <aside className="absolute inset-y-0 left-0 flex w-[260px] flex-col border-r border-sidebar-border bg-sidebar shadow-card">
+            <button
+              type="button"
+              onClick={() => setMenuOpen(false)}
+              aria-label="Close navigation"
+              className="absolute right-3 top-5 grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted"
+            >
+              <X className="size-4" />
+            </button>
+            <SidebarContent onNavigate={() => setMenuOpen(false)} />
+          </aside>
+        </div>
+      )}
+
       <div className="flex min-w-0 flex-1 flex-col">
-        <Header />
-        <main className="flex-1 px-5 py-6 sm:px-7">{children}</main>
+        <Header
+          presenting={presenting}
+          onTogglePresenting={() => setPresenting((v) => !v)}
+          onOpenMenu={() => setMenuOpen(true)}
+        />
+        <main className="mx-auto w-full max-w-[1600px] flex-1 px-5 py-6 sm:px-7 sm:py-8">
+          {children}
+        </main>
         <footer className="border-t border-border px-5 py-4 text-[11px] leading-relaxed text-muted-foreground sm:px-7">
           <span className="font-semibold">Research Prototype</span> — Neuroband is a proposed
           AI-based clinical decision-support system. This demonstration uses simulated data and does
@@ -158,7 +226,7 @@ export function Card({
   return (
     <section
       className={
-        "rounded-2xl border border-border bg-card p-5 shadow-card " + (className ?? "")
+        "min-w-0 rounded-2xl border border-border bg-card p-5 shadow-card " + (className ?? "")
       }
     >
       {(title || action) && (

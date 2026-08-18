@@ -141,8 +141,8 @@ const SUMMARY = [
 function Overview() {
   return (
     <DashboardLayout>
-      <div className="grid gap-5">
-        <div className="grid gap-5 xl:grid-cols-[0.9fr_1fr_1.5fr]">
+      <div className="grid gap-6">
+        <div className="grid min-w-0 gap-6 xl:grid-cols-[0.9fr_1fr_1.5fr]">
           <Card title="Patient Summary">
             <div className="flex items-center gap-3 rounded-xl bg-muted/60 p-3">
               <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground">
@@ -188,6 +188,7 @@ function Overview() {
 
           <Card
             title="Emotional Distress Score"
+            className="border-danger/30 ring-1 ring-danger/10"
             action={
               <span
                 className="group relative grid size-6 shrink-0 place-items-center rounded-full text-muted-foreground"
@@ -215,7 +216,7 @@ function Overview() {
             </div>
           </Card>
 
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid min-w-0 gap-6 sm:grid-cols-2">
             {VITALS.map(({ label, unit, value, delta, icon: Icon, color, soft, stroke, data }) => (
               <Card key={label} className="flex h-full flex-col">
                 <div className="flex items-center gap-2">
@@ -248,14 +249,14 @@ function Overview() {
           title="Real-Time Physiological Signals"
           subtitle="HRV • EDA • Skin Temperature • EEG — simulated traces, 10:14 → 10:24"
         >
-          <div className="grid gap-5">
+          <div className="grid gap-6">
             {SIGNALS.map((s) => (
               <SignalChart key={s.label} {...s} />
             ))}
           </div>
         </Card>
 
-        <div className="grid gap-5 xl:grid-cols-[1.2fr_1fr]">
+        <div className="grid min-w-0 gap-6 xl:grid-cols-[1.2fr_1fr]">
           <Card
             title="EEG Brain Activity"
             action={
@@ -272,7 +273,7 @@ function Overview() {
             }
             subtitle="(Frontal)"
           >
-            <div className="grid gap-5 md:grid-cols-[1.15fr_1fr]">
+            <div className="grid min-w-0 gap-6 md:grid-cols-[1.15fr_1fr]">
               <div>
                 <div className="rounded-xl bg-eeg-soft px-4 py-3">
                   <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -283,7 +284,7 @@ function Overview() {
                       aria-label="Prototype visualization of the theta-to-alpha power relationship."
                     >
                       <Info className="size-3.5" />
-                      <span className="pointer-events-none absolute left-0 top-5 z-10 w-52 rounded-lg bg-navy px-3 py-2 text-left text-xs leading-relaxed text-primary-foreground opacity-0 shadow-card transition-opacity group-hover:opacity-100 group-focus:opacity-100">
+                      <span className="pointer-events-none absolute right-0 top-5 z-10 w-52 max-w-[70vw] rounded-lg bg-navy px-3 py-2 text-left text-xs leading-relaxed text-primary-foreground opacity-0 shadow-card transition-opacity group-hover:opacity-100 group-focus:opacity-100">
                         Prototype visualization of the theta-to-alpha power relationship.
                       </span>
                     </span>
@@ -323,13 +324,13 @@ function Overview() {
             <p className="mt-5 text-[11px] text-muted-foreground">Simulated EEG visualization</p>
           </Card>
 
-          <div className="grid gap-5 content-start">
+          <div className="grid gap-6 content-start">
             <AlertCard />
             <XaiInsights />
           </div>
         </div>
 
-        <div className="grid gap-5 xl:grid-cols-[1.9fr_1fr]">
+        <div className="grid min-w-0 gap-6 xl:grid-cols-[1.9fr_1fr]">
           <HistoricalTrend />
 
 
