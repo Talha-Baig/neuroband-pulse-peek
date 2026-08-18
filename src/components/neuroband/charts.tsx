@@ -40,19 +40,19 @@ const SEGMENTS = [
   { from: 75, to: 100, color: "var(--danger)" },
 ];
 
-function polar(value: number, r: number) {
+function polar(value: number, r: number): { x: number; y: number } {
   const angle = Math.PI * (1 - value / 100);
-  return [100 + r * Math.cos(angle), 100 - r * Math.sin(angle)];
+  return { x: 100 + r * Math.cos(angle), y: 100 - r * Math.sin(angle) };
 }
 
 function arc(from: number, to: number, r: number) {
-  const [x1, y1] = polar(from, r);
-  const [x2, y2] = polar(to, r);
-  return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+  const a = polar(from, r);
+  const b = polar(to, r);
+  return `M ${a.x.toFixed(2)} ${a.y.toFixed(2)} A ${r} ${r} 0 0 1 ${b.x.toFixed(2)} ${b.y.toFixed(2)}`;
 }
 
 export function DistressGauge({ value }: { value: number }) {
-  const [nx, ny] = polar(value, 62);
+  const needle = polar(value, 62);
 
   return (
     <svg viewBox="0 0 200 118" className="w-full max-w-[260px]" role="img" aria-label={`Distress score ${value} of 100`}>
@@ -71,8 +71,8 @@ export function DistressGauge({ value }: { value: number }) {
       <line
         x1="100"
         y1="100"
-        x2={nx.toFixed(2)}
-        y2={ny.toFixed(2)}
+        x2={needle.x.toFixed(2)}
+        y2={needle.y.toFixed(2)}
         stroke="var(--navy)"
         strokeWidth="3.5"
         strokeLinecap="round"
