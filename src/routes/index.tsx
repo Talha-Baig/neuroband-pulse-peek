@@ -335,16 +335,7 @@ function Overview() {
 
 
 
-          <Card title="Clinician Notes / Recommendations">
-            <ul className="grid gap-2.5">
-              {NOTES.map((n) => (
-                <li key={n} className="flex gap-2.5 text-sm text-foreground">
-                  <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" />
-                  {n}
-                </li>
-              ))}
-            </ul>
-          </Card>
+          <ClinicianNotes />
         </div>
       </div>
     </DashboardLayout>
