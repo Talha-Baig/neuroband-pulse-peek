@@ -142,7 +142,7 @@ function Overview() {
   return (
     <DashboardLayout>
       <div className="grid gap-6">
-        <div className="grid gap-6 xl:grid-cols-[0.9fr_1fr_1.5fr]">
+        <div className="grid min-w-0 gap-6 xl:grid-cols-[0.9fr_1fr_1.5fr]">
           <Card title="Patient Summary">
             <div className="flex items-center gap-3 rounded-xl bg-muted/60 p-3">
               <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground">
@@ -216,7 +216,7 @@ function Overview() {
             </div>
           </Card>
 
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="grid min-w-0 gap-6 sm:grid-cols-2">
             {VITALS.map(({ label, unit, value, delta, icon: Icon, color, soft, stroke, data }) => (
               <Card key={label} className="flex h-full flex-col">
                 <div className="flex items-center gap-2">
@@ -256,7 +256,7 @@ function Overview() {
           </div>
         </Card>
 
-        <div className="grid gap-6 xl:grid-cols-[1.2fr_1fr]">
+        <div className="grid min-w-0 gap-6 xl:grid-cols-[1.2fr_1fr]">
           <Card
             title="EEG Brain Activity"
             action={
@@ -273,7 +273,7 @@ function Overview() {
             }
             subtitle="(Frontal)"
           >
-            <div className="grid gap-6 md:grid-cols-[1.15fr_1fr]">
+            <div className="grid min-w-0 gap-6 md:grid-cols-[1.15fr_1fr]">
               <div>
                 <div className="rounded-xl bg-eeg-soft px-4 py-3">
                   <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -330,7 +330,7 @@ function Overview() {
           </div>
         </div>
 
-        <div className="grid gap-6 xl:grid-cols-[1.9fr_1fr]">
+        <div className="grid min-w-0 gap-6 xl:grid-cols-[1.9fr_1fr]">
           <HistoricalTrend />
 
 
